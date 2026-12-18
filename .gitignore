@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Working notes, not part of the site
+REDESIGN_PROMPT.md
