@@ -308,7 +308,7 @@ export const about = {
   // The pinned red post-it
   note: ["Real-time discipline.", "Applied to ML."],
   noteDate: "2026-12-18",
-  signature: "— Ali",
+  signature: "— A.R Khan",
 
   // Devlog post-its, shown under the pinned note, newest first.
   // To post a new one: add an entry at the top with today's date
@@ -316,27 +316,27 @@ export const about = {
   devlogLabel: "Devlog",
   devlog: [
     {
-      date: "2026-12-17",
+      date: "2026-12-11",
       tag: "AI Eng",
       text: "Agents should explain decisions, not make them. Deterministic model scores first; the LLM narrates.",
     },
     {
-      date: "2026-12-15",
+      date: "2026-11-26",
       tag: "ML",
       text: "AUC hides calibration. Check the reliability curve before picking a threshold.",
     },
     {
-      date: "2026-12-12",
+      date: "2026-11-09",
       tag: "AI Eng",
       text: "Every LLM tool call gets a schema, a timeout and a test. Vibes don't scale.",
     },
     {
-      date: "2026-12-09",
+      date: "2026-10-23",
       tag: "ML",
       text: "Fix the data before the learning rate. Leakage beats any hyperparameter.",
     },
     {
-      date: "2026-12-05",
+      date: "2026-10-07",
       tag: "Quant",
       text: "Started digging into quant. Backtests leak like bad validation splits. Walk-forward or it didn't happen.",
     },
