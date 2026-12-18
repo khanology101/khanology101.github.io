@@ -1,5 +1,14 @@
 import { eyebrow, headline } from "./ui.js";
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2026-12-18" → "18 Dec 2026" (parsed by hand so time zones can't shift the day)
+function formatDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").trim());
+  if (!m) return iso || "";
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
 export function renderAbout(container, about, skills) {
   container.innerHTML = `
     <div class="wrap py-24 sm:py-32">
@@ -65,15 +74,45 @@ export function renderAbout(container, about, skills) {
           </div>
         </div>
 
-        <div class="flex lg:justify-end items-start pt-2 lg:pt-10">
-          <div data-build="about.note" class="w-full max-w-[380px] mx-auto lg:mx-0">
+        <div class="flex flex-col items-center lg:items-end pt-2 lg:pt-10">
+          <div data-build="about.note" class="w-full max-w-[380px]">
             <div class="sticky-note">
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="note-pin" aria-hidden="true"></span>
+                ${about.noteDate ? `<time class="label text-text/80" datetime="${about.noteDate}">${formatDate(about.noteDate)}</time>` : ""}
+              </div>
               <p class="display">
                 ${about.note.map((l) => `<span class="block">${l}</span>`).join("")}
               </p>
               <p class="mt-6 text-right"><span class="signature">${about.signature}</span></p>
             </div>
           </div>
+
+          ${
+            about.devlog?.length
+              ? `<div class="w-full max-w-[380px] mt-14" data-build="about.devlog" data-build-type="chips">
+                  <p data-chip class="label text-accent mb-5 flex items-center justify-between">
+                    <span>${about.devlogLabel}</span><span class="text-muted">${about.devlog.length} ${about.devlog.length === 1 ? "entry" : "entries"}</span>
+                  </p>
+                  <ol class="devlog">
+                    ${[...about.devlog]
+                      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+                      .map(
+                        (d, i) => `<li data-chip>
+                          <article class="devlog-note ${i % 2 ? "devlog-note--r" : "devlog-note--l"}">
+                            <header class="flex items-center justify-between gap-3 mb-2">
+                              <time class="devlog-date" datetime="${d.date}">${formatDate(d.date)}</time>
+                              ${d.tag ? `<span class="devlog-tag">${d.tag}</span>` : ""}
+                            </header>
+                            <p class="devlog-text">${d.text}</p>
+                          </article>
+                        </li>`
+                      )
+                      .join("")}
+                  </ol>
+                </div>`
+              : ""
+          }
         </div>
       </div>
     </div>

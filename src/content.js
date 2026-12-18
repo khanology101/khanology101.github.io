@@ -111,10 +111,15 @@ export const skills = {
 };
 
 export const projects = [
+  // Each project needs a `category` matching an id in work.categories
+  // (finance | education | healthcare). `live` is the deployed demo URL;
+  // leave it out and the card shows "Live · coming soon".
+  //
   // ── Game-dev project template ───────────────────────────────
   // Uncomment and fill in. `tag: "engine"` renders as the GAME DEV label.
   // {
   //   title: "Project Name",
+  //   category: "education",
   //   tag: "engine",
   //   stack: ["Unreal Engine 5", "C++", "Blueprints"],
   //   metrics: [
@@ -123,10 +128,12 @@ export const projects = [
   //   ],
   //   description: "One or two sentences on what you built and what was hard about it.",
   //   github: "https://github.com/khanology101/…",
+  //   live: "https://…",
   //   image: "/images/….png",
   // },
   {
     title: "Credit Decisioning System",
+    category: "finance",
     tag: "ml",
     stack: ["XGBoost", "Logistic Regression", "SHAP", "LangGraph", "FastAPI", "React"],
     metrics: [
@@ -141,6 +148,7 @@ export const projects = [
   },
   {
     title: "PULSE Analytics Copilot",
+    category: "finance",
     tag: "ml",
     stack: ["LangChain", "Groq", "Pandas", "Plotly"],
     metrics: [
@@ -151,24 +159,27 @@ export const projects = [
     description:
       "LLM-powered analytics copilot that turns natural-language questions into executable data queries. LangChain agent generates Pandas code run in a sandboxed environment, with results rendered as interactive Plotly visualizations. Groq for low-latency inference.",
     github: "https://github.com/khanology101/pulse-analytics-copilot",
+    live: "https://pulse-analytics-copilot.streamlit.app/",
     image: "/images/pulse.png",
   },
-  {
-    title: "Walmart Demand Forecasting",
-    tag: "data",
-    stack: ["XGBoost", "LightGBM", "Pandas", "Scikit-learn"],
-    metrics: [
-      { label: "MAE", value: "$1,374" },
-      { label: "RMSE", value: "$3,028" },
-      { label: "MAPE", value: "40.2%" },
-    ],
-    description:
-      "End-to-end demand forecasting pipeline on 421K rows of Walmart weekly sales data. Feature engineering with lag features, rolling means, and time decomposition. Benchmarked XGBoost vs LightGBM with early stopping.",
-    github: "https://github.com/khanology101/walmart-demand-forecasting",
-    image: "/images/walmart_banner.png",
-  },
+  // Removed from the site for now. Uncomment (and give it a `category`) to bring it back.
+  // {
+  //   title: "Walmart Demand Forecasting",
+  //   tag: "data",
+  //   stack: ["XGBoost", "LightGBM", "Pandas", "Scikit-learn"],
+  //   metrics: [
+  //     { label: "MAE", value: "$1,374" },
+  //     { label: "RMSE", value: "$3,028" },
+  //     { label: "MAPE", value: "40.2%" },
+  //   ],
+  //   description:
+  //     "End-to-end demand forecasting pipeline on 421K rows of Walmart weekly sales data. Feature engineering with lag features, rolling means, and time decomposition. Benchmarked XGBoost vs LightGBM with early stopping.",
+  //   github: "https://github.com/khanology101/walmart-demand-forecasting",
+  //   image: "/images/walmart_banner.png",
+  // },
   {
     title: "The Daily AI",
+    category: "education",
     tag: "ml",
     stack: ["DistilBERT", "FastAPI", "React", "Vite"],
     metrics: [{ label: "val_acc", value: "90.6%" }],
@@ -179,6 +190,7 @@ export const projects = [
   },
   {
     title: "AURA AI Image Detector",
+    category: "education",
     tag: "ml",
     stack: ["ViT-Base-Patch16-224", "FastAPI", "React", "Vite"],
     metrics: [
@@ -254,6 +266,21 @@ export const work = {
     { value: "98%", label: "Val accuracy, ViT detector" },
   ],
   repoLabel: "Repo ↗",
+  liveLabel: "Live ↗",
+  liveSoonLabel: "Live · coming soon",
+  categoryLabel: "Category",
+  // One carousel per category, in this order. A category with no
+  // projects shows a "coming soon" slide.
+  categories: [
+    { id: "finance", label: "Finance" },
+    { id: "education", label: "Educational & Learning" },
+    { id: "healthcare", label: "Healthcare" },
+  ],
+  comingSoon: {
+    title: ["Coming", "soon."],
+    text: "Next domain on the bench. Projects land here as they ship.",
+  },
+  carousel: { prev: "Previous project", next: "Next project" },
 };
 
 export const stack = {
@@ -278,8 +305,42 @@ export const about = {
   educationLabel: "Education",
   education: "BS Computer Science · Lahore Garrison University · 2021–2025",
   skillsLabel: "Toolbox",
+  // The pinned red post-it
   note: ["Real-time discipline.", "Applied to ML."],
+  noteDate: "2026-12-18",
   signature: "— Ali",
+
+  // Devlog post-its, shown under the pinned note, newest first.
+  // To post a new one: add an entry at the top with today's date
+  // (YYYY-MM-DD), commit, push. Keep each one a line or two.
+  devlogLabel: "Devlog",
+  devlog: [
+    {
+      date: "2026-12-17",
+      tag: "AI Eng",
+      text: "Agents should explain decisions, not make them. Deterministic model scores first; the LLM narrates.",
+    },
+    {
+      date: "2026-12-15",
+      tag: "ML",
+      text: "AUC hides calibration. Check the reliability curve before picking a threshold.",
+    },
+    {
+      date: "2026-12-12",
+      tag: "AI Eng",
+      text: "Every LLM tool call gets a schema, a timeout and a test. Vibes don't scale.",
+    },
+    {
+      date: "2026-12-09",
+      tag: "ML",
+      text: "Fix the data before the learning rate. Leakage beats any hyperparameter.",
+    },
+    {
+      date: "2026-12-05",
+      tag: "Quant",
+      text: "Started digging into quant. Backtests leak like bad validation splits. Walk-forward or it didn't happen.",
+    },
+  ],
 };
 
 export const contact = {

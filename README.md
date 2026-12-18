@@ -43,6 +43,24 @@ That's all: the section's timeline is generated from those attributes.
 You should almost never need to touch `main.js` — it just wires the pieces
 together and handles scroll-triggered animation.
 
+## Posting a devlog note
+
+In `src/content.js` → `about.devlog`, add an entry at the top:
+
+```js
+{ date: "2026-12-20", tag: "ML", text: "One or two lines, to the point." },
+```
+
+Commit and push (or edit the file on github.com). Notes are sorted newest
+first by `date` (YYYY-MM-DD). The pinned red note's date is `about.noteDate`.
+
+## Adding a project
+
+Add it to `projects` in `src/content.js` with a `category`
+(`finance` | `education` | `healthcare`, or a new id you add to
+`work.categories`) and an optional `live` URL. Each category is its own
+carousel; an empty category shows a "coming soon" slide.
+
 ## To-do
 
 1. **Real portrait**: `profile.heroPhoto` currently points at the temporary

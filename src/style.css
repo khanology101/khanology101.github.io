@@ -315,7 +315,7 @@
    Work cards
    ───────────────────────────────────────────────────────────── */
 .work-card {
-  @apply bg-bg p-6 sm:p-8 flex flex-col gap-5 transition-colors duration-300;
+  @apply bg-bg border border-line p-6 sm:p-8 flex flex-col gap-5 transition-colors duration-300;
 }
 .work-card:hover {
   @apply bg-panel;
@@ -327,19 +327,85 @@
 .work-card__body {
   @apply flex-1;
 }
-/* Odd last card spans the grid: same-size image on the left, text right */
-@media (min-width: 640px) {
-  .work-card--wide {
-    grid-column: span 2 / span 2;
+/* From tablet up: image column left, text column right */
+@media (min-width: 768px) {
+  .work-card--split {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
     align-items: start;
   }
-  .work-card--wide .work-card__body {
+  .work-card--split .work-card__body {
     padding-top: 0.25rem;
     height: 100%;
   }
+}
+
+/* Live demo link */
+.live-pill {
+  @apply inline-flex items-center gap-2 label bg-accent text-text rounded-full px-3.5 py-1.5
+    transition-colors duration-200 hover:bg-accent-hover;
+}
+.live-dot {
+  @apply w-1.5 h-1.5 rounded-full bg-text;
+  animation: live-blink 1.4s ease-in-out infinite;
+}
+@keyframes live-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ── Category carousels: native scroll-snap ─────────────────── */
+.carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* keep focus outline visible inside the overflow box */
+  padding: 3px;
+  margin: -3px;
+  scroll-padding-inline: 3px;
+}
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+.carousel-slide {
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .carousel-slide {
+    flex-basis: 82%;
+  }
+}
+@media (min-width: 1024px) {
+  .carousel-slide {
+    flex-basis: 78%;
+  }
+}
+.carousel-slide--solo {
+  flex-basis: 100% !important;
+}
+.carousel-btn {
+  @apply grid place-items-center w-10 h-10 rounded-full border border-line text-text
+    transition-colors duration-200 hover:border-accent hover:text-accent;
+}
+.carousel-btn:disabled {
+  @apply opacity-30 pointer-events-none;
+}
+
+/* "Coming soon" slide: blueprint-style placeholder */
+.coming-soon {
+  @apply flex flex-col justify-center p-8 sm:p-12 border border-dashed border-line;
+  min-height: 320px;
+  background-color: theme("colors.panel");
+  background-image: linear-gradient(to right, rgb(232 54 31 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(232 54 31 / 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 /* Project image: full card width, 16:9. Grayscale at rest, colour on hover. */
 .work-media {
@@ -495,6 +561,51 @@
   font-size: 10.6cqi;
   white-space: nowrap;
 }
+.note-pin {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #0a0a0a;
+  box-shadow: inset 0 -2px 0 rgb(255 255 255 / 0.15), 0 2px 4px rgb(0 0 0 / 0.4);
+}
+
+/* Devlog: small dated paper post-its under the pinned note */
+.devlog {
+  display: flex;
+  flex-direction: column;
+}
+.devlog > li + li {
+  margin-top: 14px;
+}
+.devlog-note {
+  @apply bg-text text-bg px-5 py-4;
+  box-shadow: 0 18px 30px -16px rgb(0 0 0 / 0.85);
+  transition: transform 0.25s ease;
+}
+.devlog-note--l {
+  transform: rotate(-1.4deg);
+}
+.devlog-note--r {
+  transform: rotate(1.1deg) translateX(10px);
+}
+.devlog-note:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+.devlog-date {
+  @apply font-mono uppercase text-accent;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+}
+.devlog-tag {
+  @apply font-mono uppercase border border-bg/25 text-bg/70 px-1.5 py-0.5;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+.devlog-text {
+  @apply text-sm leading-snug font-medium;
+}
+
 .signature {
   @apply font-sign text-3xl text-text/90;
   transform: rotate(-4deg);
